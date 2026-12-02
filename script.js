@@ -61,3 +61,26 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById(nombreEtapa).classList.add('active');
     evento.currentTarget.classList.add('active');
   }
+  let indice = 0;
+
+let slides = document.querySelectorAll(".slide");
+
+let siguiente = document.querySelector(".next");
+let anterior = document.querySelector(".prev");
+
+function mostrarImagen(n) {
+
+    slides[indice].classList.remove("active");
+
+    indice = (n + slides.length) % slides.length;
+
+    slides[indice].classList.add("active");
+}
+
+siguiente.addEventListener("click", function() {
+    mostrarImagen(indice + 1);
+});
+
+anterior.addEventListener("click", function() {
+    mostrarImagen(indice - 1);
+});
